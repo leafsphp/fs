@@ -234,7 +234,6 @@ test('stream wrapper paths are not mistaken for bucket paths', function () {
     // bucket routing keys off a `scheme://` prefix, and php's own wrappers
     // look identical — they must keep working as local/stream reads
     $parse = new ReflectionMethod(\Leaf\FS\File::class, 'parseBucketPath');
-    $parse->setAccessible(true);
 
     foreach (['php://input', 'https://example.com/a.txt', 'file:///etc/hosts', 'data://text/plain,hi'] as $path) {
         expect($parse->invoke(null, $path))->toBeNull();
